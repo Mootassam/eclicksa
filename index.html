@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Eclicks Digital – Miami's creative digital marketing agency. We drive traffic, sales, and growth with SEO, PPC, web design, and branding.">
+  <title>Eclicks Digital | Creative Marketing Agency Miami</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: #000000;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --primary: #CFF020;
+      --primary-dark: #b3d11c;
+      --dark: #424242;
+      --dark-bg: #0a0a0a;
+      --white: #ffffff;
+      --black: #000000;
+      --gray-light: #f8fafc;
+      --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    h1, h2, h3, .logo, .nav-links a, .btn {
+      font-family: 'Space Grotesk', monospace;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-title h2 {
+      display: inline-block;
+      position: relative;
+    }
+    .section-title h2:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    section {
+      padding: 6rem 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--primary);
+      color: #000;
+      font-weight: 700;
+      padding: 1rem 2.2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(207,240,32,0.2);
+    }
+    .btn i {
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+    .btn:hover {
+      background: #b8d41c;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(207,240,32,0.3);
+    }
+    .btn:hover i {
+      transform: translateX(5px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #000;
+      transform: translateY(-3px);
+    }
+    .btn-dark {
+      background: var(--dark);
+      color: white;
+      box-shadow: none;
+    }
+    .btn-dark:hover {
+      background: #2c2c2c;
+    }
+
+    /* Header with blur */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #000;
+      text-decoration: none;
+    }
+    .logo span {
+      color: var(--primary);
+      background: #000;
+      padding: 0 6px;
+      border-radius: 12px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2d2d2d;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary);
+    }
+    .menu-icon {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #000;
+    }
+
+    /* Hero section with dark background #424242 */
+    .hero {
+      background: var(--dark);  /* #424242 */
+      position: relative;
+      padding: 4rem 0 5rem;
+      overflow: hidden;
+    }
+    /* Add subtle diagonal pattern overlay for texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content {
+      flex: 1.2;
+      color: #ffffff;
+    }
+    .hero-content h1 {
+      color: #ffffff;
+    }
+    .hero-content p {
+      color: rgba(255,255,255,0.85);
+    }
+    .hero-badge {
+      background: var(--primary);
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+      color: #000;
+    }
+    .hero-image {
+      flex: 1;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.3);
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .hero-image:hover img {
+      transform: scale(1.02);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      color: #ffffff;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    /* Services cards with images */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #f0f0f0;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.1);
+      border-color: var(--primary);
+    }
+    .service-img {
+      height: 180px;
+      overflow: hidden;
+    }
+    .service-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .service-card:hover .service-img img {
+      transform: scale(1.05);
+    }
+    .service-content {
+      padding: 1.5rem;
+    }
+    .service-content i {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* Traits strip */
+    .traits-bar {
+      background: var(--dark-bg);
+      color: white;
+      padding: 2.5rem 0;
+    }
+    .traits-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .traits-flex div {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+    .traits-flex i {
+      color: var(--primary);
+      font-size: 1.8rem;
+    }
+
+    /* About section with image */
+    .about-grid {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-image {
+      flex: 1;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+    }
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .feature-list li {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .full-service {
+      background: #fafaf5;
+      border-radius: 32px;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    /* Why us cards */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      transition: var(--transition);
+      border-bottom: 4px solid var(--primary);
+      text-align: center;
+    }
+    .feature-card i {
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+
+    /* Testimonials with avatars */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: #fff;
+      padding: 1.8rem;
+      border-radius: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid #eef2f5;
+      transition: 0.2s;
+    }
+    .testimonial-card:hover {
+      border-color: var(--primary);
+    }
+    .client-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 1rem;
+    }
+    .client-info {
+      display: flex;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    /* Blog cards with images */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .blog-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+      transition: var(--transition);
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+    }
+    .blog-img {
+      height: 180px;
+      overflow: hidden;
+    }
+    .blog-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .blog-content {
+      padding: 1.5rem;
+    }
+
+    /* Contact section with image */
+    .contact-section {
+      background: linear-gradient(135deg, #fef9e6, #fff);
+    }
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      background: #fff;
+      border-radius: 48px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    .contact-form {
+      flex: 1;
+      padding: 3rem;
+    }
+    .contact-image {
+      flex: 1;
+      background: #000;
+      min-height: 300px;
+    }
+    .contact-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 60px;
+      font-family: inherit;
+    }
+    .contact-form textarea {
+      border-radius: 28px;
+    }
+
+    .footer {
+      background: #000;
+      color: #aaa;
+      padding: 4rem 0 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 2rem; }
+      .navbar {
+        padding: 0.8rem 1rem;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 2rem;
+        gap: 1.5rem;
+        text-align: center;
+        box-shadow: 0 20px 30px rgba(0,0,0,0.05);
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .menu-icon {
+        display: block;
+      }
+      .hero-grid, .about-grid {
+        flex-direction: column;
+      }
+      .contact-wrapper {
+        flex-direction: column;
+      }
+      .contact-image {
+        order: -1;
+      }
+    }
+    .highlight {
+      color: var(--primary);
+    }
+    img {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <a href="#" class="logo">Eclicks<span>Digital</span></a>
+    <div class="menu-icon" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero with #424242 background -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fas fa-chart-line"></i> MIAMI'S MOST CREATIVE AGENCY</div>
+          <h1>We drive traffic, <span class="highlight">sales & growth!</span></h1>
+          <p style="font-size: 1.2rem; margin: 1.5rem 0;">We are a digital marketing agency in Miami that specializes in website design, PPC, and SEO campaigns that work in the best interest of your online business. Expand your business presence worldwide with our creative team.</p>
+          <div class="hero-stats">
+            <div><span class="stat-number">500+</span><br>Campaigns</div>
+            <div><span class="stat-number">98%</span><br>Satisfaction</div>
+            <div><span class="stat-number">3X</span><br>Avg ROI</div>
+          </div>
+          <div style="margin-top: 2rem;">
+            <a href="#contact" class="btn"><i class="fas fa-rocket"></i> Start Growing</a>
+            <a href="#services" class="btn btn-outline" style="margin-left: 1rem;">Our Work</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Digital marketing team collaborating" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services with images -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title"><h2>Our Creative Services</h2><p style="color: #424242;">Full-service agency — no smoke & mirrors, just results.</p></div>
+      <div class="services-grid">
+        <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="SEO" loading="lazy"></div><div class="service-content"><i class="fas fa-chart-line"></i><h3>SEO</h3><p>Targeted audience reach, top rankings & organic growth.</p></div></div>
+        <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="PPC" loading="lazy"></div><div class="service-content"><i class="fas fa-dollar-sign"></i><h3>Pay Per Click</h3><p>Instant visibility & high ROI through smart paid campaigns.</p></div></div>
+        <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Social Media" loading="lazy"></div><div class="service-content"><i class="fas fa-hashtag"></i><h3>Social Media</h3><p>Engage, convert & dominate social platforms.</p></div></div>
+        <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Web Design" loading="lazy"></div><div class="service-content"><i class="fas fa-laptop-code"></i><h3>Web Designing</h3><p>Beautiful, fast, conversion-focused websites.</p></div></div>
+        <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Reputation" loading="lazy"></div><div class="service-content"><i class="fas fa-star-of-life"></i><h3>Reputation Mgmt</h3><p>Clean up negativity & build a powerful brand image.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Traits strip -->
+  <div class="traits-bar">
+    <div class="container traits-flex">
+      <div><i class="fas fa-crown"></i> Unparalleled expertise</div>
+      <div><i class="fas fa-chart-simple"></i> We stand for RESULTS</div>
+      <div><i class="fas fa-sync-alt"></i> 360° solutions</div>
+    </div>
+  </div>
+
+  <!-- About + full-service with image -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>What Makes Us The Leading Florida Digital Marketing Company?</h2>
+          <p>We follow white-hat principles, craft growth-oriented plans, and deliver measurable results for hundreds of startups and established brands. Whether you need global expansion or local domination, we build tailored strategies.</p>
+          <ul class="feature-list">
+            <li><i class="fas fa-shield-alt" style="color: var(--primary);"></i> White Hat SEO</li>
+            <li><i class="fas fa-chart-line"></i> Growth-oriented</li>
+            <li><i class="fas fa-chart-simple"></i> Measurable results</li>
+            <li><i class="fas fa-globe"></i> Global expansion</li>
+          </ul>
+          <a href="#contact" class="btn btn-dark">Let's talk</a>
+        </div>
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team meeting" loading="lazy">
+        </div>
+      </div>
+      <div class="full-service">
+        <h3><i class="fas fa-check-circle" style="color: var(--primary);"></i> Complete Support — Establish Your Brand Online</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1rem; margin-top: 1rem;">
+          <div><i class="fas fa-pen-ruler"></i> Website design & redesign</div>
+          <div><i class="fas fa-chart-line"></i> SEO page #1 strategies</div>
+          <div><i class="fab fa-facebook"></i> Social media management</div>
+          <div><i class="fas fa-dollar-sign"></i> Effective PPC campaigns</div>
+          <div><i class="fas fa-thumbs-up"></i> Reputation repair</div>
+          <div><i class="fas fa-bullhorn"></i> Lead generation</div>
+          <div><i class="fas fa-video"></i> Content & video production</div>
+          <div><i class="fas fa-mobile-alt"></i> Mobile marketing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section id="why-us" style="background: #fafbfd;">
+    <div class="container">
+      <div class="section-title"><h2>Why Choose Eclicks Digital</h2></div>
+      <div class="why-grid">
+        <div class="feature-card"><i class="fas fa-chart-bar"></i><h3>Performance Reports</h3><p>Transparent monthly insights for SEO & PPC.</p></div>
+        <div class="feature-card"><i class="fas fa-user-tie"></i><h3>Dedicated Project Manager</h3><p>24/7 attention, single point of contact.</p></div>
+        <div class="feature-card"><i class="fas fa-headset"></i><h3>Excellent Support</h3><p>Real humans, fast solutions.</p></div>
+      </div>
+      <div style="text-align: center; margin-top: 3rem;"><a href="#contact" class="btn"><i class="fas fa-comment-dots"></i> SPEAK TO OUR TEAM NOW</a></div>
+    </div>
+  </section>
+
+  <!-- Testimonials with avatars (placeholders) -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-title"><h2>What our clients say</h2></div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card"><p>“All of you have been prompt in getting things done. Thank you.”</p><div class="client-info"><img class="client-avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Catherine"><div><strong>Catherine</strong><br>CEO, Startup</div></div></div>
+        <div class="testimonial-card"><p>“Professional, responsible and responsive agency. Will recommend.”</p><div class="client-info"><img class="client-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Yean Y"><div><strong>Yean Y</strong><br>Marketing Director</div></div></div>
+        <div class="testimonial-card"><p>“Your services are professional, timely and efficient!”</p><div class="client-info"><img class="client-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Maggie C"><div><strong>Maggie C</strong><br>Founder</div></div></div>
+        <div class="testimonial-card"><p>“Excellent support from Shane and Abduh's team. Super helpful.”</p><div class="client-info"><img class="client-avatar" src="https://randomuser.me/api/portraits/men/75.jpg" alt="Chavy G"><div><strong>Chavy G</strong><br>Global Director</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog with images -->
+  <section id="blog" style="background: #fefcf5;">
+    <div class="container">
+      <div class="section-title"><h2>Our Blog</h2><p>Insights to boost your digital presence</p></div>
+      <div class="blog-grid">
+        <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="SEO blog" loading="lazy"></div><div class="blog-content"><h3>SEO in 2025: AI & EEAT</h3><p>Stay ahead in Miami search results with the latest updates.</p><a href="#" style="color: var(--primary); font-weight: bold;">Read →</a></div></div>
+        <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="PPC analytics" loading="lazy"></div><div class="blog-content"><h3>PPC Secrets for ROI</h3><p>Maximize ad spend with smart targeting & automation.</p><a href="#" style="color: var(--primary); font-weight: bold;">Read →</a></div></div>
+        <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Social media" loading="lazy"></div><div class="blog-content"><h3>Social Media Trends Miami</h3><p>Local businesses going viral – strategies that work.</p><a href="#" style="color: var(--primary); font-weight: bold;">Read →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact with image -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-form">
+          <h2>Let’s Connect</h2>
+          <p style="margin-bottom: 1.5rem;">Ready to start your digital journey? We build online presence with transparent, ethical & affordable SEO services.</p>
+          <div style="margin-bottom: 1.5rem;"><i class="fas fa-phone-alt"></i> +1 954-292-1717 &nbsp;&nbsp; <i class="fas fa-envelope"></i> eclicksdigital@gmail.com</div>
+          <form action="#" method="post">
+            <input type="text" placeholder="Full name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea rows="3" placeholder="Tell us about your project..."></textarea>
+            <button class="btn" style="width:100%; justify-content:center;"><i class="fas fa-paper-plane"></i> Contact Us Now</button>
+          </form>
+        </div>
+        <div class="contact-image">
+          <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Miami office" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <div style="background: #000; text-align: center; padding: 4rem 1rem;">
+    <div class="container">
+      <h2 style="color: #CFF020;">Ready To start your digital journey?</h2>
+      <p style="color:white; margin: 1rem 0;">We build your brand’s online presence. Promise: transparent, ethical & affordable.</p>
+      <a href="#contact" class="btn" style="margin-top:1rem;"><i class="fas fa-arrow-right"></i> LET'S CONNECT WITH US</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;">
+      <div><h3 style="color:#CFF020;">Eclicks Digital</h3><p>Miami's top digital marketing agency driving traffic, sales & global growth.</p></div>
+      <div><h4>Quick Links</h4><p><a href="#services">Services</a><br><a href="#testimonials">Testimonials</a><br><a href="#contact">Contact</a></p></div>
+      <div><h4>Services</h4><p>SEO · PPC · Social Media<br>Web Design · Reputation Mgmt</p></div>
+      <div><h4>Reach Us</h4><p>+1 954-292-1717<br>eclicksdigital@gmail.com</p></div>
+    </div>
+    <div class="copyright" style="text-align:center; margin-top: 3rem;">© 2025 Eclicks Digital — Miami’s Trusted Digital Partner</div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('show'));
+  document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('show')));
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = this.getAttribute('href');
+      if (target === "#" || target === "") return;
+      const el = document.querySelector(target);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
